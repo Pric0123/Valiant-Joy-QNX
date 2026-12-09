@@ -1,3 +1,12 @@
 __pycache__/
 *.pyc
 .venv/
+
+# QNX build outputs: build.sh produces these from the sources beside them, and
+# they need the runtime libraries the image carries, so a checked-in copy is
+# neither usable on its own nor a source of truth.
+qnx/*.x86_64
+qnx/*.aarch64le
+qnx/repro/*.x86_64
+qnx/repro/*.aarch64le
+qnx/output/
