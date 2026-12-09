@@ -1,0 +1,96 @@
+{
+  "n": 16,
+  "input_shape": [
+    1,
+    3,
+    224,
+    224
+  ],
+  "preprocess": {
+    "resize": 224,
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "layout": "NCHW",
+    "dtype": "float32"
+  },
+  "split_file": "val_split.json",
+  "files": {
+    "inputs.bin": {
+      "bytes": 9633792,
+      "sha256": "c178ab9fa619e3c2a0064359e9178132828dc8c8cb5323049468a6b3034b0aed"
+    },
+    "labels.json": {
+      "bytes": 519,
+      "sha256": "682c949f2cf99175a195948eb07df1a660931c7d92b0203d1782becc71deb2f7"
+    },
+    "ref_baseline.bin": {
+      "bytes": 640,
+      "sha256": "37518930c2dc555c217e0e4b1f934260e88dd3084176463e43bebdc84a3ddd3f"
+    },
+    "ref_valiant_joy_int8.bin": {
+      "bytes": 640,
+      "sha256": "2d0f8af346d448e2c8d411bf328fe79911ac6593d9821278c7bab85c2e8ba6b6"
+    }
+  },
+  "models": {
+    "baseline": {
+      "path": "results/sec2026_real/models/p00_fp32.onnx",
+      "bytes": 8919753,
+      "sha256": "bd5ace12da9d379e43444936e1b6c8084dad05b811549814a356138b28bd6c27",
+      "ref_file": "ref_baseline.bin",
+      "x86_pred": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "x86_correct": 14
+    },
+    "valiant_joy_int8": {
+      "path": "D:/SEC/edge-ai-toolkit-public/release/valiant_joy_int8.onnx",
+      "bytes": 633962,
+      "sha256": "80456cbae695c4ebadde8ac422713a26cce8cc312575a994e9d87883f3ccaa9a",
+      "ref_file": "ref_valiant_joy_int8.bin",
+      "x86_pred": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "x86_correct": 16
+    }
+  },
+  "x86_onnxruntime": "1.30.0"
+}

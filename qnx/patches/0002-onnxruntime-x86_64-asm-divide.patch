@@ -1,0 +1,54 @@
+Subject: [PATCH] onnxruntime: pass -Wa,--divide on x86_64
+
+Not this project's finding. Reported, diagnosed and fixed by KINGAURAV in
+qnx-ports/build-files issue 355, opened 2026-12-02 and still open at the time
+this build was made. The patch is carried here so the repository builds a
+correct runtime before the fix lands upstream; it is reproduced from that
+issue, not authored here.
+
+QNX's x86_64 GNU assembler treats '/' as the start of a comment unless
+--divide is given. MLAS computes its kernel element counts by division, in
+onnxruntime/core/mlas/lib/x86_64/FgemmKernelCommon.h:
+
+        .equ    .LFgemmXmmElementCount, 16 / .LFgemmElementSize
+        .equ    .LFgemmYmmElementCount, 32 / .LFgemmElementSize
+        .equ    .LFgemmZmmElementCount, 64 / .LFgemmElementSize
+
+Without the flag these assemble as 16, 32 and 64, so every AVX and FMA3 SGEMM
+kernel is built with the wrong block size. Models load and run without error
+and only the numbers are wrong: a fp32 Gemm wider than eight output columns
+returns the bias term alone in part of its output, unchanged by the input. On
+a MobileNetV2 classifier that is four of the ten logits.
+
+What this project observed, which the issue predicts: output widths 1, 2, 4, 6
+and 8 are correct; 10, 12, 16 and 32 lose 4, 8, 16 and 24 elements
+respectively. The reduction length, the operator, the graph optimization level
+and the thread count make no difference. See results/qnx/gemm_defect.csv.
+
+One addition to the issue's account. At batch 1 the defect can also be avoided
+from the application side, without rebuilding, by keeping ONNX Runtime off the
+packed kernels:
+
+    so.AddConfigEntry("session.disable_prepacking", "1");
+
+That costs the fp32 model nothing in latency and saves it 10 MB of resident
+data, but it does not help at batch above 1, where the kernel packs its weight
+per call. Rebuilding with the flag below is the fix; the config entry is a
+stopgap for a binary that cannot be rebuilt.
+
+--- a/ports/onnxruntime/common.mk
++++ b/ports/onnxruntime/common.mk
+@@
++# QNX's x86_64 GNU as treats '/' as a comment unless --divide is given. MLAS
++# computes its kernel element counts as e.g. "32 / .LFgemmElementSize", which
++# then assemble as 32 and give every AVX/FMA3 SGEMM kernel the wrong block
++# size. From qnx-ports/build-files issue 355.
++ifeq ($(CPU),x86_64)
++ASM_DIVIDE_FLAGS = -DCMAKE_ASM_FLAGS="-Wa,--divide"
++endif
++
+ CMAKE_ARGS = -DCMAKE_TOOLCHAIN_FILE=$(PROJECT_ROOT)/qnx.nto.toolchain.cmake \
+@@
+-             -D$(NAME)_DISABLE_RTTI=OFF
++             -D$(NAME)_DISABLE_RTTI=OFF \
++             $(ASM_DIVIDE_FLAGS)

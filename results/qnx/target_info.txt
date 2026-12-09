@@ -1,0 +1,19 @@
+# uname
+QNX valiantjoy 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[exit ]
+# cpu
+CPU:X86_64 Release:8.0.0  FreeMem:1883MB/2047MB BootTime:Dec 08 16:46:58 UTC 2026
+Processes: 18, Threads: 131
+Processor1: 721582 Intel 686 F6M186S2 2917MHz FPU 
+Processor2: 721582 Intel 686 F6M186S2 2917MHz FPU 
+Processor3: 721582 Intel 686 F6M186S2 2917MHz FPU 
+Processor4: 721582 Intel 686 F6M186S2 2917MHz FPU
+[exit ]
+# qemu
+pid 73187
+qemu-system-x86_64 -pidfile output/qemu.pid -display none -monitor none -serial telnet:127.0.0.1:4555,server,nowait -daemonize -m 2048 -smp 4 --enable-kvm --cpu host -drive file=output/disk-qemu.vmdk,if=ide,id=drv0 -object rng-random,filename=/dev/urandom,id=rng0 -device virtio-rng-pci,rng=rng0 -kernel output/ifs.bin 
+acceleration: KVM
+# host
+Linux 6.18.58.1-microsoft-standard-WSL2 x86_64
+# onnxruntime
+1.23.2 (qnx-ports branch qnx-v1.23.2), QNX SDP 8.0 Build 141

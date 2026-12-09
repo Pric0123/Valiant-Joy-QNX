@@ -1,0 +1,50 @@
+{
+  "indices": [
+    2,
+    4,
+    7,
+    8,
+    12,
+    14,
+    16,
+    21,
+    23,
+    26,
+    33,
+    34,
+    37,
+    38,
+    40,
+    42
+  ],
+  "labels": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "classes": [
+    "AnnualCrop",
+    "Forest",
+    "HerbaceousVegetation",
+    "Highway",
+    "Industrial",
+    "Pasture",
+    "PermanentCrop",
+    "Residential",
+    "River",
+    "SeaLake"
+  ]
+}

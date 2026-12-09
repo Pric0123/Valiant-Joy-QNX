@@ -1,0 +1,27 @@
+edge-ai-toolkit
+Copyright 2026 楊元蓁 (Price Yang)
+
+Licensed under the Apache License, Version 2.0 (the "License"); you may not use
+this work except in compliance with the License. A copy of the License is in the
+LICENSE file at the root of this repository.
+
+
+Scope of this licence
+---------------------
+
+The Apache License covers the source code in this repository: core/, adapters/,
+configs/, scripts/, tests/ and index.html.
+
+It does not grant rights in the material below, which carries its own terms.
+
+  * release/valiant_joy_fp32.onnx and release/valiant_joy_int8.onnx are derived
+    from a distilled MobileNetV2 student that was supplied with the benchmark
+    task. They are published here as evidence for the measurements this
+    repository reports. Rights in the original weights remain with their holder.
+
+  * The EuroSAT dataset (Helber et al., Sentinel-2 imagery) is used under its own
+    licence and is not redistributed here. release/val_split.json records which
+    indices were held out; it contains no image data.
+
+  * The MobileNetV2 and ResNet-50 architectures come from torchvision, under the
+    torchvision licence.

@@ -1,0 +1,30 @@
+Subject: [PATCH] flatbuffers: give the host build its own install root
+
+The flatbuffers port builds flatc twice: once for the target and once for the
+build host, because the target build needs a generator it can execute. The host
+half inherits
+
+    INSTALL_ROOT ?= $(INSTALL_ROOT_$(OS))
+
+from the target half. For OS=nto that resolves to $QNX_TARGET. For the host
+build OS is linux, nothing defines INSTALL_ROOT_linux, and the variable expands
+to the empty string, so the recipe tests `[ -w "/" ]`, finds the root directory
+unwritable, and falls back to `sudo make install`. On a machine where the build
+user cannot sudo without a password the port stops there:
+
+    sudo: a terminal is required to read the password
+    make[1]: *** [../host.mk:45: install] Error 1
+
+Nothing downstream reads the installed host flatc: common.mk points
+HOST_FLATC_PATH at $(PROJECT_ROOT)/linux-x86_64-o/build/flatc, inside the build
+tree. The install step only needs somewhere to put a file. Defaulting it to a
+staging directory under the port keeps the host artefact out of the system tree
+and removes the sudo requirement, while leaving the target install untouched.
+
+--- a/ports/flatbuffers/host.mk
++++ b/ports/flatbuffers/host.mk
+@@
+-INSTALL_ROOT ?= $(INSTALL_ROOT_$(OS))
++# OS is linux here and nothing defines INSTALL_ROOT_linux, so the inherited
++# default expands to "" and the install recipe tries to write to /.
++INSTALL_ROOT ?= $(if $(INSTALL_ROOT_$(OS)),$(INSTALL_ROOT_$(OS)),$(PROJECT_ROOT)/staging)

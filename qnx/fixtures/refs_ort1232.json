@@ -1,0 +1,54 @@
+{
+  "onnxruntime": "1.23.2",
+  "n": 16,
+  "models": {
+    "baseline": {
+      "model_sha256": "bd5ace12da9d379e43444936e1b6c8084dad05b811549814a356138b28bd6c27",
+      "ref_file": "ref_baseline_ort1232.bin",
+      "ref_sha256": "37518930c2dc555c217e0e4b1f934260e88dd3084176463e43bebdc84a3ddd3f",
+      "pred": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        6
+      ],
+      "correct": 14
+    },
+    "valiant_joy_int8": {
+      "model_sha256": "80456cbae695c4ebadde8ac422713a26cce8cc312575a994e9d87883f3ccaa9a",
+      "ref_file": "ref_valiant_joy_int8_ort1232.bin",
+      "ref_sha256": "2d0f8af346d448e2c8d411bf328fe79911ac6593d9821278c7bab85c2e8ba6b6",
+      "pred": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "correct": 16
+    }
+  }
+}
